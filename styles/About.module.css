@@ -135,6 +135,7 @@
 /* "Start a Conversation" — sits under the founder bio, aligned with its column */
 .contactSection {
     width: 100%;
+    margin-top: -2.5rem;
     margin-bottom: 4rem;
     scroll-margin-top: 2rem;
 }
@@ -185,10 +186,6 @@
 }
 
 @media only screen and (max-width: 950px) {
-    .contactSection {
-        margin-top: 0;
-    }
-
     .discretion {
         padding: 1rem 1.25rem;
     }
