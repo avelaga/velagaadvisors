@@ -9,6 +9,11 @@
       "source": "/our-approach",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#start-a-conversation",
+      "permanent": true
     }
   ]
 }

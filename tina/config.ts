@@ -224,49 +224,6 @@ export default defineConfig({
         ],
       },
       {
-        name: "contact",
-        label: "Contact Page",
-        path: "content/contact",
-        format: "json",
-        ui: {
-          allowedActions: { create: false, delete: false },
-          router: () => "/contact",
-        },
-        fields: [
-          { type: "string", name: "header", label: "Header" },
-          {
-            type: "string",
-            name: "intro",
-            label: "Intro (separate paragraphs with a blank line)",
-            ui: { component: "textarea" },
-          },
-          { type: "string", name: "messageLabel", label: "Message Field Label" },
-          { type: "string", name: "submitLabel", label: "Submit Button Label" },
-          {
-            type: "string",
-            name: "discretionHeader",
-            label: "Discretion Section Heading",
-          },
-          {
-            type: "string",
-            name: "discretionBody1",
-            label: "Discretion Text (before the Client Hub link)",
-            ui: { component: "textarea" },
-          },
-          {
-            type: "string",
-            name: "clientHubLinkText",
-            label: "Client Hub Link Text",
-          },
-          {
-            type: "string",
-            name: "discretionBody2",
-            label: "Discretion Text (after the Client Hub link)",
-            ui: { component: "textarea" },
-          },
-        ],
-      },
-      {
         name: "insightsPage",
         label: "Insights Page",
         path: "content/insights",
@@ -339,6 +296,32 @@ export default defineConfig({
                 ui: { component: "textarea" },
               },
             ],
+          },
+          {
+            type: "string",
+            name: "contactHeader",
+            label: "\"Start a Conversation\" Heading",
+          },
+          {
+            type: "string",
+            name: "contactBody",
+            label: "\"Start a Conversation\" Text",
+            description:
+              "Separate paragraphs with a blank line. Email addresses and the words \"Client Hub\" become links automatically.",
+            ui: { component: "textarea" },
+          },
+          {
+            type: "string",
+            name: "discretionHeader",
+            label: "Discretion Heading",
+          },
+          {
+            type: "string",
+            name: "discretionBody",
+            label: "Discretion Text",
+            description:
+              "Separate paragraphs with a blank line. Email addresses and the words \"Client Hub\" become links automatically.",
+            ui: { component: "textarea" },
           },
         ],
       },

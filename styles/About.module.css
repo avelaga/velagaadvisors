@@ -132,3 +132,64 @@
         margin-left: 5%;;
     }
 }
+/* "Start a Conversation" — sits under the founder bio, aligned with its column */
+.contactSection {
+    width: 100%;
+    margin-bottom: 4rem;
+    scroll-margin-top: 2rem;
+}
+
+.contactBody {
+    padding-bottom: 2rem;
+}
+
+.contactBody p,
+.discretionBody p {
+    margin: 0;
+}
+
+.contactBody p + p {
+    margin-top: 1.4em;
+}
+
+.discretionBody p + p {
+    margin-top: 0.75em;
+}
+
+.discretion {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(242, 235, 227, 0.35);
+    border-radius: var(--border-radius);
+    background: rgba(242, 235, 227, 0.06);
+}
+
+.discretionHeader {
+    font-size: var(--fs-card-subtitle);
+    font-weight: var(--fw-bold);
+    margin-bottom: 0.5rem;
+}
+
+.discretionBody {
+    font-size: 1rem;
+    line-height: var(--lh-body);
+}
+
+.inlineLink {
+    display: inline;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.inlineLink:hover {
+    color: var(--end-green);
+}
+
+@media only screen and (max-width: 950px) {
+    .contactSection {
+        margin-top: 0;
+    }
+
+    .discretion {
+        padding: 1rem 1.25rem;
+    }
+}

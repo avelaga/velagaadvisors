@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Image from "next/image";
+import Link from "next/link";
 import { Inter } from "next/font/google";
 import styles from "@/styles/About.module.css";
 import { client } from "@/tina/__generated__/client";
@@ -36,6 +37,27 @@ function Lines({ items }) {
             {line}
             {i < arr.length - 1 && <><br /><br /></>}
         </span>
+    ));
+}
+
+// Splits a string into text and links: email addresses become mailto links and
+// "Client Hub" links to the Client Hub page, so copy edited in Tina stays linked.
+const LINK_PATTERN = /([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|Client Hub)/gi;
+
+function LinkedText({ value }) {
+    return (value || "").split(LINK_PATTERN).map((part, i) => {
+        if (i % 2 === 0) return part;
+        if (part.includes("@")) {
+            return <a key={i} href={`mailto:${part}`} className={styles.inlineLink}>{part}</a>;
+        }
+        return <Link key={i} href="/client-hub" className={styles.inlineLink}>{part}</Link>;
+    });
+}
+
+// Blank-line-separated paragraphs, with emails and "Client Hub" linked.
+function LinkedParagraphs({ value }) {
+    return (value || "").split(/\n\n+/).map((part, i) => (
+        <p key={i}><LinkedText value={part} /></p>
     ));
 }
 
@@ -104,6 +126,21 @@ export default function About(props) {
                             </div>
                         </div>
                     ))}
+                    <section id="start-a-conversation" className={`${styles.row} ${styles.contactSection}`}>
+                        <div className={styles.left} />
+                        <div className={styles.right}>
+                            <h2 className={styles.midheader} data-tina-field={tinaField(about, "contactHeader")}>{about.contactHeader}</h2>
+                            <div className={`${styles.body} ${styles.contactBody}`} data-tina-field={tinaField(about, "contactBody")}>
+                                <LinkedParagraphs value={about.contactBody} />
+                            </div>
+                            <div className={styles.discretion}>
+                                <h3 className={styles.discretionHeader} data-tina-field={tinaField(about, "discretionHeader")}>{about.discretionHeader}</h3>
+                                <div className={styles.discretionBody} data-tina-field={tinaField(about, "discretionBody")}>
+                                    <LinkedParagraphs value={about.discretionBody} />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </main>
         </>
