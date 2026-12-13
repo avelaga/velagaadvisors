@@ -35,7 +35,7 @@ export default function Footer() {
           href="https://abhi.work"
           target="_blank"
           rel="noopener noreferrer"
-          className="order-last text-xs text-forest-foreground/50 transition-colors hover:text-forest-foreground lg:order-none"
+          className="order-last text-xs text-forest-foreground/60 transition-colors hover:text-forest-foreground lg:order-none"
         >
           Designed and developed by Abhi Velaga
         </a>

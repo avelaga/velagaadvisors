@@ -49,9 +49,9 @@ export default function Home(props) {
       <Head>
         <title>Velaga Advisors</title>
         <meta property="title" content="Velaga Advisors" />
-        <meta name="description" content="Velaga Advisors" />
-        <meta name="og:description" content="Velaga Advisors" />
-        <meta property="og:title" content="Velaga Advisors" />
+        <meta name="description" content="Velaga Advisors is a boutique investment office providing private wealth management: portfolio architecture, tax-optimized strategy, and financial planning for families." />
+        <meta property="og:description" content="Velaga Advisors is a boutique investment office providing private wealth management: portfolio architecture, tax-optimized strategy, and financial planning for families." />
+        <meta property="og:title" content="Velaga Advisors - Private Wealth Management" />
         <meta property="og:site_name" content="Velaga Advisors" />
         <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -91,7 +91,7 @@ export default function Home(props) {
                     {i < subheaderParts.length - 1 && (
                       <>
                         {" "}
-                        <span className="font-serif font-normal text-brass">&amp;</span>
+                        <span className="font-serif font-normal text-brass-deep">&amp;</span>
                       </>
                     )}
                   </span>
@@ -195,7 +195,7 @@ export default function Home(props) {
 
           {home.whoWeServeFootnote && (
             <p
-              className="mt-14 text-sm leading-relaxed text-pretty text-forest-foreground/60 md:mt-16"
+              className="mt-14 text-sm leading-relaxed text-pretty text-forest-foreground/70 md:mt-16"
               data-tina-field={tinaField(home, "whoWeServeFootnote")}
             >
               {home.whoWeServeFootnote}

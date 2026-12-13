@@ -99,7 +99,7 @@ export default function InsightPost({ post, doc }) {
         ) : (
           <>
             <meta name="description" content={postExcerpt(post)} />
-            <meta name="og:description" content={postExcerpt(post)} />
+            <meta property="og:description" content={postExcerpt(post)} />
           </>
         )}
         <meta property="og:title" content={post.title} />

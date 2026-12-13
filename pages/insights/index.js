@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { getAllPosts, listMeta, listExcerpt } from "@/data/insights";
+import { formatDate, getAllPosts, listMeta, listExcerpt } from "@/data/insights";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
@@ -99,7 +99,10 @@ function PostCard({ post }) {
         )}
         <div className="mt-auto pt-7">
           <div className="flex items-center justify-between gap-4 border-t pt-5">
-            <span className="text-xs text-muted-foreground">{listMeta(post)}</span>
+            <span className="text-sm text-muted-foreground">
+              {post.author && <span className="block">{post.author}</span>}
+              {post.created_at && <span className="mt-1 block">{formatDate(post.created_at)}</span>}
+            </span>
             <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
           </div>
         </div>
@@ -146,8 +149,8 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
         <title>Velaga Advisors - Insights</title>
         <meta property="title" content="Velaga Advisors" />
         <meta name="description" content="Insights from Velaga Advisors" />
-        <meta name="og:description" content="Insights from Velaga Advisors" />
-        <meta property="og:title" content="Velaga Advisors" />
+        <meta property="og:description" content="Insights from Velaga Advisors" />
+        <meta property="og:title" content="Velaga Advisors - Insights" />
         <meta property="og:site_name" content="Velaga Advisors" />
         <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

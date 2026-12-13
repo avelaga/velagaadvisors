@@ -6,9 +6,9 @@ export default function Disclaimer() {
             <Head>
                 <title>Velaga Advisors - Disclaimer</title>
                 <meta property="title" content="Velaga Advisors" />
-                <meta name="description" content="Velaga Advisors" />
-                <meta name="og:description" content="Velaga Advisors" />
-                <meta property="og:title" content="Velaga Advisors" />
+                <meta name="description" content="Important regulatory disclosures for Velaga Advisors LLC, a registered investment adviser." />
+                <meta property="og:description" content="Important regulatory disclosures for Velaga Advisors LLC, a registered investment adviser." />
+                <meta property="og:title" content="Velaga Advisors - Disclaimer" />
                 <meta property="og:site_name" content="Velaga Advisors" />
                 <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -64,9 +64,9 @@ export default function About(props) {
             <Head>
                 <title>Velaga Advisors - About</title>
                 <meta property="title" content="Velaga Advisors" />
-                <meta name="description" content="Velaga Advisors" />
-                <meta name="og:description" content="Velaga Advisors" />
-                <meta property="og:title" content="Velaga Advisors" />
+                <meta name="description" content="Meet Krishna Velaga, Founder and Chief Investment Officer of Velaga Advisors, a boutique private wealth management firm serving a limited number of families." />
+                <meta property="og:description" content="Meet Krishna Velaga, Founder and Chief Investment Officer of Velaga Advisors, a boutique private wealth management firm serving a limited number of families." />
+                <meta property="og:title" content="Velaga Advisors - About" />
                 <meta property="og:site_name" content="Velaga Advisors" />
                 <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />

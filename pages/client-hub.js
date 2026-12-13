@@ -43,9 +43,9 @@ export default function ClientHub(props) {
             <Head>
                 <title>Velaga Advisors - Client Hub</title>
                 <meta property="title" content="Velaga Advisors" />
-                <meta name="description" content="Velaga Advisors" />
-                <meta name="og:description" content="Velaga Advisors" />
-                <meta property="og:title" content="Velaga Advisors" />
+                <meta name="description" content="Secure access to the reporting, planning, and custodial platforms Velaga Advisors clients use to view their accounts and long-term strategy." />
+                <meta property="og:description" content="Secure access to the reporting, planning, and custodial platforms Velaga Advisors clients use to view their accounts and long-term strategy." />
+                <meta property="og:title" content="Velaga Advisors - Client Hub" />
                 <meta property="og:site_name" content="Velaga Advisors" />
                 <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
