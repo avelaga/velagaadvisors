@@ -29,7 +29,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
-      <div className="container-page relative grid gap-2 py-7 text-sm lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:py-5">
+      <div className="container-page relative grid h-28 content-center gap-1 text-sm lg:h-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <span className="text-forest-foreground/85">© {new Date().getFullYear()} Velaga Advisors LLC</span>
         <a
           href="https://abhi.work"
