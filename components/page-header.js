@@ -37,7 +37,10 @@ export function SectionHeading({ eyebrow, title, titleProps, children, className
         </p>
       )}
       <h2
-        className="mt-5 font-serif text-3xl leading-tight font-normal tracking-tight text-balance md:text-4xl lg:text-[2.75rem]"
+        className={cn(
+          "font-serif text-3xl leading-tight font-normal tracking-tight text-balance md:text-4xl lg:text-[2.75rem]",
+          eyebrow && "mt-5"
+        )}
         {...titleProps}
       >
         {title}

@@ -157,7 +157,6 @@ export default function About(props) {
                 <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
                     <div>
                         <SectionHeading
-                            eyebrow="Introductions"
                             title={about.contactHeader}
                             titleProps={{ "data-tina-field": tinaField(about, "contactHeader") }}
                         />

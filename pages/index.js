@@ -115,7 +115,6 @@ export default function Home(props) {
       <section className="border-y bg-card">
         <div className="container-page py-20 md:py-28">
           <SectionHeading
-            eyebrow="Our Principles"
             title={home.whyChooseUsHeader}
             titleProps={{ "data-tina-field": tinaField(home, "whyChooseUsHeader") }}
           />
@@ -161,7 +160,6 @@ export default function Home(props) {
           <div>
             <SectionHeading
               inverse
-              eyebrow="Clientele"
               title={home.whoWeServeHeader}
               titleProps={{ "data-tina-field": tinaField(home, "whoWeServeHeader") }}
             >
