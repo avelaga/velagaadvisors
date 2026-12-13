@@ -154,45 +154,49 @@ export default function About(props) {
             </div>
 
             <section id="start-a-conversation" className="scroll-mt-24 border-t bg-card">
-                <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-                    <div>
-                        <SectionHeading
-                            title={about.contactHeader}
-                            titleProps={{ "data-tina-field": tinaField(about, "contactHeader") }}
-                        />
-                        <div
-                            className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground"
-                            data-tina-field={tinaField(about, "contactBody")}
-                        >
-                            <LinkedParagraphs value={about.contactBody} />
-                        </div>
-                        <Button asChild size="lg" className="mt-9">
-                            <a href={`mailto:${contactEmail}`}>
-                                <Mail />
-                                {contactEmail}
-                            </a>
-                        </Button>
-                    </div>
-
-                    <Card className="self-start bg-background p-8">
-                        <div className="flex items-center gap-4">
-                            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-                                <ShieldCheck className="size-5" strokeWidth={1.6} />
-                            </span>
-                            <h3
-                                className="font-serif text-2xl tracking-tight"
-                                data-tina-field={tinaField(about, "discretionHeader")}
+                <div className="container-page py-20 md:py-28">
+                    <SectionHeading
+                        title={about.contactHeader}
+                        titleProps={{ "data-tina-field": tinaField(about, "contactHeader") }}
+                    />
+                    {/* The title sits above both columns so the card lines up
+                        with the first paragraph. */}
+                    <div className="mt-6 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+                        <div>
+                            <div
+                                className="space-y-5 text-lg leading-relaxed text-muted-foreground"
+                                data-tina-field={tinaField(about, "contactBody")}
                             >
-                                {about.discretionHeader}
-                            </h3>
+                                <LinkedParagraphs value={about.contactBody} />
+                            </div>
+                            <Button asChild size="lg" className="mt-9">
+                                <a href={`mailto:${contactEmail}`}>
+                                    <Mail />
+                                    {contactEmail}
+                                </a>
+                            </Button>
                         </div>
-                        <div
-                            className="mt-5 space-y-4 leading-relaxed text-muted-foreground"
-                            data-tina-field={tinaField(about, "discretionBody")}
-                        >
-                            <LinkedParagraphs value={about.discretionBody} />
-                        </div>
-                    </Card>
+
+                        <Card className="self-start bg-background p-8">
+                            <div className="flex items-center gap-4">
+                                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                                    <ShieldCheck className="size-5" strokeWidth={1.6} />
+                                </span>
+                                <h3
+                                    className="font-serif text-2xl tracking-tight"
+                                    data-tina-field={tinaField(about, "discretionHeader")}
+                                >
+                                    {about.discretionHeader}
+                                </h3>
+                            </div>
+                            <div
+                                className="mt-5 space-y-4 leading-relaxed text-muted-foreground"
+                                data-tina-field={tinaField(about, "discretionBody")}
+                            >
+                                <LinkedParagraphs value={about.discretionBody} />
+                            </div>
+                        </Card>
+                    </div>
                 </div>
             </section>
         </>
