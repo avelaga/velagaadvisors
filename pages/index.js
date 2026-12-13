@@ -156,7 +156,7 @@ export default function Home(props) {
         <div className="container-page relative py-20 md:py-28">
           <SectionHeading
             inverse
-            className="max-w-3xl"
+            className="max-w-none"
             title={home.whoWeServeHeader}
             titleProps={{ "data-tina-field": tinaField(home, "whoWeServeHeader") }}
           >
