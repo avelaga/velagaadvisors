@@ -153,39 +153,41 @@ export default function Home(props) {
       {/* ---------- Who We Serve ---------- */}
       <section className="relative overflow-hidden bg-forest text-forest-foreground">
         <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_80%_at_0%_0%,black,transparent)]" aria-hidden />
-        <div className="container-page relative grid gap-14 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <SectionHeading
-              inverse
-              title={home.whoWeServeHeader}
-              titleProps={{ "data-tina-field": tinaField(home, "whoWeServeHeader") }}
-            >
-              <div className="space-y-5">
-                <p data-tina-field={tinaField(home, "whoWeServeIntro")}>{home.whoWeServeIntro}</p>
-                {home.whoWeServeFootnote && (
-                  <p data-tina-field={tinaField(home, "whoWeServeFootnote")}>{home.whoWeServeFootnote}</p>
-                )}
-              </div>
-            </SectionHeading>
-          </div>
+        <div className="container-page relative py-20 md:py-28">
+          <SectionHeading
+            inverse
+            className="max-w-3xl"
+            title={home.whoWeServeHeader}
+            titleProps={{ "data-tina-field": tinaField(home, "whoWeServeHeader") }}
+          >
+            <p data-tina-field={tinaField(home, "whoWeServeIntro")}>{home.whoWeServeIntro}</p>
+          </SectionHeading>
 
-          <ul className="divide-y divide-white/15 self-start lg:pt-[5px]">
+          <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-x-12">
             {WHO_WE_SERVE.map((b) => (
-              <li key={b.textField} className="py-7 first:pt-0 last:pb-0">
-                <div>
-                  <h3 className="font-serif text-2xl tracking-tight" data-tina-field={tinaField(home, b.labelField)}>
-                    {home[b.labelField]}
-                  </h3>
-                  <p
-                    className="mt-2 leading-relaxed text-forest-foreground/70 first-letter:uppercase"
-                    data-tina-field={tinaField(home, b.textField)}
-                  >
-                    {stripLeadingDash(home[b.textField])}
-                  </p>
-                </div>
+              <li key={b.textField}>
+                <span className="block h-px w-10 bg-brass-light/70" aria-hidden />
+                <h3 className="mt-6 font-serif text-xl leading-snug tracking-tight md:text-2xl" data-tina-field={tinaField(home, b.labelField)}>
+                  {home[b.labelField]}
+                </h3>
+                <p
+                  className="mt-3 leading-relaxed text-forest-foreground/70 first-letter:uppercase"
+                  data-tina-field={tinaField(home, b.textField)}
+                >
+                  {stripLeadingDash(home[b.textField])}
+                </p>
               </li>
             ))}
           </ul>
+
+          {home.whoWeServeFootnote && (
+            <p
+              className="mt-14 border-t border-white/15 pt-8 text-lg leading-relaxed text-forest-foreground/75 md:mt-16"
+              data-tina-field={tinaField(home, "whoWeServeFootnote")}
+            >
+              {home.whoWeServeFootnote}
+            </p>
+          )}
         </div>
       </section>
 
