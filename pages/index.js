@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowRight, Handshake, Landmark, Receipt, ShieldCheck } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Building2, Handshake, Landmark, Receipt, ShieldCheck, Sprout, Users } from "lucide-react";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 
@@ -24,10 +24,10 @@ export async function getStaticProps() {
 const REASON_ICONS = [ShieldCheck, Landmark, Receipt, Handshake];
 
 const WHO_WE_SERVE = [
-  { labelField: "whoWeServeBullet1Label", textField: "whoWeServeBullet1Text" },
-  { labelField: "whoWeServeBullet2Label", textField: "whoWeServeBullet2Text" },
-  { labelField: "whoWeServeBullet3Label", textField: "whoWeServeBullet3Text" },
-  { labelField: "whoWeServeBullet4Label", textField: "whoWeServeBullet4Text" },
+  { labelField: "whoWeServeBullet1Label", textField: "whoWeServeBullet1Text", icon: Users },
+  { labelField: "whoWeServeBullet2Label", textField: "whoWeServeBullet2Text", icon: BriefcaseBusiness },
+  { labelField: "whoWeServeBullet3Label", textField: "whoWeServeBullet3Text", icon: Building2 },
+  { labelField: "whoWeServeBullet4Label", textField: "whoWeServeBullet4Text", icon: Sprout },
 ];
 
 // The CMS copy starts each description with an em dash for the old inline
@@ -164,13 +164,18 @@ export default function Home(props) {
           </SectionHeading>
 
           <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-x-12">
-            {WHO_WE_SERVE.map((b) => (
+            {WHO_WE_SERVE.map(({ icon: Icon, ...b }) => (
               <li key={b.textField}>
-                <h3 className="font-serif text-xl leading-snug tracking-tight md:text-2xl" data-tina-field={tinaField(home, b.labelField)}>
-                  {home[b.labelField]}
-                </h3>
+                <div className="flex items-center gap-4 lg:h-14">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brass-light">
+                    <Icon className="size-5" strokeWidth={1.6} />
+                  </span>
+                  <h3 className="font-serif text-xl leading-snug tracking-tight md:text-2xl lg:text-xl" data-tina-field={tinaField(home, b.labelField)}>
+                    {home[b.labelField]}
+                  </h3>
+                </div>
                 <p
-                  className="mt-3 leading-relaxed text-forest-foreground/70 first-letter:uppercase"
+                  className="mt-5 leading-relaxed text-forest-foreground/70 first-letter:uppercase"
                   data-tina-field={tinaField(home, b.textField)}
                 >
                   {stripLeadingDash(home[b.textField])}
