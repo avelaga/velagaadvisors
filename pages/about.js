@@ -83,7 +83,6 @@ export default function About(props) {
                 </script>
             </Head>
             <PageHeader
-                eyebrow="About"
                 title={about.pageHeader}
                 titleProps={{ "data-tina-field": tinaField(about, "pageHeader") }}
             />

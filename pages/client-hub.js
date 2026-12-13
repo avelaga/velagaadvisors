@@ -63,7 +63,7 @@ export default function ClientHub(props) {
                     `}
                 </script>
             </Head>
-            <PageHeader eyebrow="For Clients" title="Client Hub">
+            <PageHeader title="Client Hub">
                 <p data-tina-field={tinaField(page, "intro")}>{page.intro}</p>
                 {page.portals?.length > 0 && (
                     <nav className="mt-8 flex flex-wrap gap-2" aria-label="Platforms">

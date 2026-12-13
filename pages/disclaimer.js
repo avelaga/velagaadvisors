@@ -26,7 +26,7 @@ export default function Disclaimer() {
                     `}
                 </script>
             </Head>
-            <PageHeader eyebrow="Disclosures" title="Disclaimer" />
+            <PageHeader title="Disclaimer" />
             <section className="container-page py-16 md:py-24">
                 <div className="max-w-3xl space-y-6 text-lg leading-[1.75] text-foreground/80">
                     <p>

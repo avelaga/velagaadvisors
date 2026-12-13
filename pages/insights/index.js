@@ -165,7 +165,6 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
       </Head>
 
       <PageHeader
-        eyebrow="Insights"
         title={page.title}
         titleProps={{ "data-tina-field": tinaField(page, "title") }}
       >

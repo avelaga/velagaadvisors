@@ -12,7 +12,10 @@ export function PageHeader({ eyebrow, title, titleProps, children, className }) 
           </p>
         )}
         <h1
-          className="mt-5 max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl"
+          className={cn(
+            "max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl",
+            eyebrow && "mt-5"
+          )}
           {...titleProps}
         >
           {title}
