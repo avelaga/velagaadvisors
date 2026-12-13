@@ -6,7 +6,6 @@ import { useTina, tinaField } from "tinacms/dist/react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { PageHeader } from "@/components/page-header";
 
 export async function getStaticProps() {
     const res = await client.queries.clientHub({ relativePath: "client-hub.json" });
@@ -63,11 +62,15 @@ export default function ClientHub(props) {
                     `}
                 </script>
             </Head>
-            <PageHeader title="Client Hub">
-                <p data-tina-field={tinaField(page, "intro")}>{page.intro}</p>
-            </PageHeader>
+            <div className="container-page pt-14 pb-16 md:pt-20 md:pb-24">
+                <h1 className="max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl">
+                    Client Hub
+                </h1>
+                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground" data-tina-field={tinaField(page, "intro")}>
+                    {page.intro}
+                </p>
 
-            <div className="container-page space-y-8 py-16 md:space-y-10 md:py-24">
+                <div className="mt-12 space-y-8 md:mt-16 md:space-y-10">
                 {page.portals?.map((portal, i) => {
                     const href = portal.buttonUrlDesktop
                         ? (isMobile ? portal.buttonUrlMobile : portal.buttonUrlDesktop)
@@ -140,6 +143,7 @@ export default function ClientHub(props) {
                         </Card>
                     );
                 })}
+                </div>
             </div>
         </>
     );
