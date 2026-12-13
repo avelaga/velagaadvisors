@@ -126,17 +126,19 @@ export default function Home(props) {
                   key={i}
                   className="group relative bg-background p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon className="size-5" strokeWidth={1.6} />
-                  </span>
-                  <h3
-                    className="mt-7 font-serif text-xl leading-snug tracking-tight"
-                    data-tina-field={tinaField(reason, "title")}
-                  >
-                    {reason.title}
-                  </h3>
+                  <div className="flex items-center gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="size-5" strokeWidth={1.6} />
+                    </span>
+                    <h3
+                      className="font-serif text-xl leading-snug tracking-tight"
+                      data-tina-field={tinaField(reason, "title")}
+                    >
+                      {reason.title}
+                    </h3>
+                  </div>
                   <p
-                    className="mt-3 text-[0.97rem] leading-relaxed text-muted-foreground"
+                    className="mt-5 text-[0.97rem] leading-relaxed text-muted-foreground"
                     data-tina-field={tinaField(reason, "body")}
                   >
                     {reason.body}

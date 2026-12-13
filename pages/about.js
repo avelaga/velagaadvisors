@@ -175,17 +175,19 @@ export default function About(props) {
                     </div>
 
                     <Card className="self-start bg-background p-8">
-                        <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary">
-                            <ShieldCheck className="size-5" strokeWidth={1.6} />
-                        </span>
-                        <h3
-                            className="mt-6 font-serif text-2xl tracking-tight"
-                            data-tina-field={tinaField(about, "discretionHeader")}
-                        >
-                            {about.discretionHeader}
-                        </h3>
+                        <div className="flex items-center gap-4">
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                                <ShieldCheck className="size-5" strokeWidth={1.6} />
+                            </span>
+                            <h3
+                                className="font-serif text-2xl tracking-tight"
+                                data-tina-field={tinaField(about, "discretionHeader")}
+                            >
+                                {about.discretionHeader}
+                            </h3>
+                        </div>
                         <div
-                            className="mt-3 space-y-4 leading-relaxed text-muted-foreground"
+                            className="mt-5 space-y-4 leading-relaxed text-muted-foreground"
                             data-tina-field={tinaField(about, "discretionBody")}
                         >
                             <LinkedParagraphs value={about.discretionBody} />
