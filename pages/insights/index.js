@@ -1,11 +1,15 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import styles from "@/styles/Insights.module.css";
+import { ArrowRight } from "lucide-react";
 import { getAllPosts, listMeta, listExcerpt } from "@/data/insights";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
+
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/page-header";
 
 export async function getStaticProps() {
   const posts = await getAllPosts();
@@ -20,16 +24,85 @@ export async function getStaticProps() {
   };
 }
 
-// Hero from og_image when present, otherwise a styled placeholder.
-function Hero({ post, className }) {
+function Tags({ tags, max = 3 }) {
+  if (!tags?.length) return null;
+  const shown = tags.slice(0, max);
   return (
-    <div className={className}>
-      {post.og_image ? (
-        <img src={post.og_image} alt={post.title} className={styles.heroImg} />
-      ) : (
-        <div className={styles.heroPlaceholder} />
-      )}
+    <div className="flex flex-wrap gap-1.5">
+      {shown.map((tag) => (
+        <Badge key={tag}>{tag}</Badge>
+      ))}
+      {tags.length > max && <Badge variant="outline">+{tags.length - max}</Badge>}
     </div>
+  );
+}
+
+function ReadMore({ className }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2 text-sm font-medium text-primary", className)}>
+      Read article
+      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+    </span>
+  );
+}
+
+// The newest post (or newest match for a filter), given a wide card.
+function FeaturedPost({ post }) {
+  return (
+    <Link
+      href={`/insights/${post.slug}`}
+      className="group grid overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg lg:grid-cols-[1.1fr_0.9fr]"
+    >
+      {post.og_image && (
+        <img src={post.og_image} alt="" className="aspect-[16/9] w-full object-cover lg:order-2 lg:aspect-auto lg:h-full" />
+      )}
+      <div className={cn("flex flex-col p-8 md:p-10", !post.og_image && "lg:col-span-2 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-12")}>
+        <div>
+          <p className="eyebrow text-brass">Latest</p>
+          <h2 className="mt-5 font-serif text-3xl leading-tight tracking-tight text-balance transition-colors group-hover:text-primary md:text-4xl">
+            {post.title}
+          </h2>
+          {post.subtitle && <p className="mt-4 text-lg text-muted-foreground">{post.subtitle}</p>}
+        </div>
+        <div className="mt-6 flex flex-col lg:mt-0">
+          <Tags tags={post.tags} max={5} />
+          {listExcerpt(post) && (
+            <p className="mt-5 leading-relaxed text-muted-foreground">{listExcerpt(post)}</p>
+          )}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+            <span className="text-sm text-muted-foreground">{listMeta(post)}</span>
+            <ReadMore />
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function PostCard({ post }) {
+  return (
+    <Link
+      href={`/insights/${post.slug}`}
+      className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+    >
+      {post.og_image && <img src={post.og_image} alt="" className="aspect-[16/9] w-full object-cover" />}
+      <div className="flex flex-1 flex-col p-7">
+        <Tags tags={post.tags} />
+        <h3 className="mt-5 font-serif text-xl leading-snug tracking-tight text-balance transition-colors group-hover:text-primary">
+          {post.title}
+        </h3>
+        {post.subtitle && <p className="mt-2 text-[0.95rem] text-muted-foreground">{post.subtitle}</p>}
+        {listExcerpt(post) && (
+          <p className="mt-4 line-clamp-3 text-[0.95rem] leading-relaxed text-muted-foreground">{listExcerpt(post)}</p>
+        )}
+        <div className="mt-auto pt-7">
+          <div className="flex items-center justify-between gap-4 border-t pt-5">
+            <span className="text-xs text-muted-foreground">{listMeta(post)}</span>
+            <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+          </div>
+        </div>
+      </div>
+    </Link>
   );
 }
 
@@ -53,9 +126,18 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
   const filteredPosts = activeTag
     ? posts.filter((post) => (post.tags || []).includes(activeTag))
     : posts;
+  const [featured, ...rest] = filteredPosts;
 
   const setTag = (tag) =>
     setActiveTag((current) => (current === tag ? null : tag));
+
+  const chip = (active) =>
+    cn(
+      "rounded-full border px-4 py-1.5 text-sm transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 outline-none",
+      active
+        ? "border-primary bg-primary text-primary-foreground"
+        : "bg-card text-foreground/80 hover:border-primary/40 hover:text-primary"
+    );
 
   return (
     <>
@@ -82,82 +164,68 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
         </script>
       </Head>
 
-      <div className={styles.list}>
-        <div className={styles.intro}>
-          <h1 className={styles.title} data-tina-field={tinaField(page, "title")}>{page.title}</h1>
+      <PageHeader
+        eyebrow="Insights"
+        title={page.title}
+        titleProps={{ "data-tina-field": tinaField(page, "title") }}
+      >
+        <div
+          className="space-y-4 [&_strong]:font-semibold [&_strong]:text-foreground"
+          data-tina-field={tinaField(page, "intro")}
+        >
+          <TinaMarkdown content={page.intro} />
         </div>
+      </PageHeader>
 
-        <div className={styles.introBlock}>
-          <div className={styles.introBody} data-tina-field={tinaField(page, "intro")}>
-            <TinaMarkdown content={page.intro} />
-          </div>
-        </div>
-
+      <section className="container-page py-12 md:py-16">
         {allTags.length > 0 && (
-          <div className={styles.tagFilter}>
-            <div
-              onClick={() => setActiveTag(null)}
-              className={`${styles.chip} ${activeTag ? "" : styles.chipActive}`}
-            >
-              ALL
-            </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+            <button type="button" onClick={() => setActiveTag(null)} aria-pressed={!activeTag} className={chip(!activeTag)}>
+              All topics
+            </button>
             {allTags.map((tag) => (
-              <div
+              <button
+                type="button"
                 key={tag}
                 onClick={() => setTag(tag)}
-                className={`${styles.chip} ${activeTag === tag ? styles.chipActive : ""}`}
+                aria-pressed={activeTag === tag}
+                className={chip(activeTag === tag)}
               >
                 {tag}
-              </div>
+              </button>
             ))}
           </div>
         )}
 
-        <div className={styles.rule} />
+        <p className="mt-8 text-sm text-muted-foreground">
+          {filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}
+          {activeTag && <> in <span className="text-foreground">{activeTag}</span></>}
+        </p>
 
-        {filteredPosts.length > 0 ? (
-          <div>
-            {filteredPosts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/insights/${post.slug}`}
-                className={`${styles.row} ${post.og_image ? "" : styles.rowNoHero}`}
-              >
-                {post.og_image && <Hero post={post} className={styles.rowHero} />}
-                <div>
-                  <h2 className={styles.rowTitle}>{post.title}</h2>
-                  {post.subtitle && (
-                    <div className={styles.rowSubtitle}>{post.subtitle}</div>
-                  )}
-                  <div className={styles.rowMeta}>{listMeta(post)}</div>
-                  {post.tags?.length > 0 && (
-                    <div className={styles.tagRow}>
-                      {post.tags.map((tag) => (
-                        <span key={tag} className={styles.tag}>{tag}</span>
-                      ))}
-                    </div>
-                  )}
-                  {listExcerpt(post) && (
-                    <p className={styles.rowExcerpt}>{listExcerpt(post)}</p>
-                  )}
-                  <div className={styles.readMoreRow}>READ MORE<svg className={styles.arrowIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className={styles.empty}>
-            <div className={styles.emptyTitle}>
-              {activeTag ? "No posts match this tag." : "No posts yet."}
-            </div>
-            {activeTag && (
-              <div className={styles.clearFilters} onClick={() => setActiveTag(null)}>
-                CLEAR FILTER
+        {featured ? (
+          <div className="mt-5 space-y-5">
+            <FeaturedPost post={featured} />
+            {rest.length > 0 && (
+              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {rest.map((post) => (
+                  <PostCard key={post.id} post={post} />
+                ))}
               </div>
             )}
           </div>
+        ) : (
+          <div className="mt-5 rounded-xl border border-dashed bg-card px-6 py-16 text-center">
+            <p className="font-serif text-2xl">
+              {activeTag ? "No articles match this topic." : "No articles yet."}
+            </p>
+            {activeTag && (
+              <button type="button" onClick={() => setActiveTag(null)} className="mt-4 text-sm font-medium text-primary hover:underline">
+                Clear filter
+              </button>
+            )}
+          </div>
         )}
-      </div>
+      </section>
     </>
   );
 }

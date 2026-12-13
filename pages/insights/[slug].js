@@ -1,7 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import styles from "@/styles/Insights.module.css";
+import { ArrowLeft } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import { getPost, getAllSlugs, postMeta, postExcerpt } from "@/data/insights";
 import { isFullDocument, preparePostHtml, POST_SCOPE } from "@/data/postHtml";
 import { absoluteUrl } from "@/data/site";
@@ -120,38 +122,64 @@ export default function InsightPost({ post, doc }) {
         </script>
       </Head>
 
-      <div className={styles.post}>
-        <Link href="/insights" className={styles.back}><svg className={styles.arrowIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>BACK TO INSIGHTS</Link>
-
-        <h1 className={styles.postTitle}>{post.title}</h1>
-        {post.subtitle && (
-          <p className={styles.postSubtitle}>{post.subtitle}</p>
-        )}
-        <div className={styles.postMeta}>{postMeta(post)}</div>
-        {post.tags?.length > 0 && (
-          <div className={styles.tagRow}>
-            {post.tags.map((tag) => (
-              <span key={tag} className={styles.tag}>{tag}</span>
-            ))}
+      <div className="bg-card">
+        <header className="bg-wash border-b">
+          <div className="container-page py-12 md:py-16">
+            <Link
+              href="/insights"
+              className="eyebrow inline-flex items-center gap-2 text-primary transition-colors hover:text-forest"
+            >
+              <ArrowLeft className="size-3.5" />
+              All insights
+            </Link>
+            <div className="max-w-4xl">
+              {post.tags?.length > 0 && (
+                <div className="mt-8 flex flex-wrap gap-1.5">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag}>{tag}</Badge>
+                  ))}
+                </div>
+              )}
+              <h1 className="mt-6 font-serif text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl lg:text-[3.5rem]">
+                {post.title}
+              </h1>
+              {post.subtitle && (
+                <p className="mt-5 text-xl leading-relaxed text-muted-foreground md:text-2xl">{post.subtitle}</p>
+              )}
+              {postMeta(post) && (
+                <p className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
+                  <span className="size-1.5 rotate-45 bg-brass" aria-hidden />
+                  {postMeta(post)}
+                </p>
+              )}
+            </div>
           </div>
-        )}
+        </header>
 
-        {doc ? (
-          <PostDocument doc={doc} />
-        ) : (
-          <>
-            {post.og_image && (
-              <div className={styles.postHero}>
-                <img src={post.og_image} alt={post.title} className={styles.heroImg} />
-              </div>
-            )}
+        <div className="container-page py-12 md:py-16">
+          {doc ? (
+            <PostDocument doc={doc} />
+          ) : (
+            <div className="max-w-3xl">
+              {post.og_image && (
+                <img src={post.og_image} alt={post.title} className="mb-10 w-full rounded-xl border object-cover" />
+              )}
+              <div
+                className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-tight prose-a:text-primary prose-a:decoration-primary/30 prose-a:underline-offset-4 prose-blockquote:border-l-brass prose-blockquote:font-serif prose-blockquote:font-light prose-strong:text-foreground prose-img:rounded-xl"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
+            </div>
+          )}
 
-            <div
-              className={styles.postBody}
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-          </>
-        )}
+          <Separator className="mt-16" />
+          <Link
+            href="/insights"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
+          >
+            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+            Back to all insights
+          </Link>
+        </div>
       </div>
     </>
   );

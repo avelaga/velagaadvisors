@@ -1,55 +1,55 @@
-// import Navbar from './navbar'
-import Footer from './footer'
-import localFont from 'next/font/local';
-import dynamic from 'next/dynamic'
-import { useRouter } from 'next/router'
+import localFont from "next/font/local";
+import { Fraunces } from "next/font/google";
+import { useRouter } from "next/router";
+import Navbar from "./navbar";
+import Footer from "./footer";
 
-
-const NavbarNoSSR = dynamic(() => import('./navbar'), { ssr: false })
-
+// Body face. Weights are mapped to the CSS scale so `font-normal` is Light,
+// `font-medium` Medium and so on; Thin is kept only for oversized display text.
 const sukhumvitSet = localFont({
   src: [
-    {
-      path: '../public/sukhumvit-set/SukhumvitSet-Thin.ttf',
-      weight: '100'
-    },
-    {
-      path: '../public/sukhumvit-set/SukhumvitSet-Light.ttf',
-      weight: '200'
-    },
-    {
-      path: '../public/sukhumvit-set/SukhumvitSet-Medium.ttf',
-      weight: '300'
-    },
-    {
-      path: '../public/sukhumvit-set/SukhumvitSet-SemiBold.ttf',
-      weight: '400'
-    },
-    {
-      path: '../public/sukhumvit-set/SukhumvitSet-Bold.ttf',
-      weight: '500'
-    }
+    { path: "../public/sukhumvit-set/SukhumvitSet-Thin.ttf", weight: "200" },
+    { path: "../public/sukhumvit-set/SukhumvitSet-Light.ttf", weight: "400" },
+    { path: "../public/sukhumvit-set/SukhumvitSet-Medium.ttf", weight: "500" },
+    { path: "../public/sukhumvit-set/SukhumvitSet-SemiBold.ttf", weight: "600" },
+    { path: "../public/sukhumvit-set/SukhumvitSet-Bold.ttf", weight: "700" },
   ],
-  variable: '--font-sukhumvitSet'
-})
+  display: "swap",
+});
 
+// Small uppercase labels, matching the wordmark.
 const stereogothic = localFont({
-  src: '../public/stereogothic/StereoGothic-400.ttf',
-  variable: '--font-stereogothic'
-})
+  src: "../public/stereogothic/StereoGothic-400.ttf",
+  display: "swap",
+});
+
+// Editorial serif for headings.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  display: "swap",
+});
 
 export default function Layout({ children }) {
-  // The Insights pages (list + individual posts) use a white background with
-  // black text instead of the site's default green gradient.
-  const { pathname } = useRouter()
-  const light = pathname.startsWith('/insights')
+  const { pathname } = useRouter();
 
   return (
-    <div className={`${sukhumvitSet.variable} ${stereogothic.variable} background${light ? ' insights-light' : ''}`}>
-      <NavbarNoSSR />
-      <main className='layout'>{children}</main>
-      {/* <a target="_blank" href="http://www.adviserinfo.sec.gov/individual/summary/7833799" ><img className='finra' src="//www.finra.org/themes/custom/finra_bootstrap_sass/images/bc_badge_style_5.svg" /></a> */}
-      <Footer />
-    </div>
-  )
+    <>
+      {/* On :root rather than a wrapper so portalled UI (the mobile menu) gets them too. */}
+      <style jsx global>{`
+        :root {
+          --font-sukhumvit: ${sukhumvitSet.style.fontFamily};
+          --font-stereogothic: ${stereogothic.style.fontFamily};
+          --font-fraunces: ${fraunces.style.fontFamily};
+        }
+      `}</style>
+      <div className="flex min-h-screen flex-col">
+        <Navbar />
+        <main key={pathname} className="flex-1 animate-in fade-in duration-700">
+          {children}
+        </main>
+        <Footer />
+      </div>
+    </>
+  );
 }

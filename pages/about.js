@@ -1,12 +1,14 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter } from "next/font/google";
-import styles from "@/styles/About.module.css";
+import { Award, GraduationCap, Mail, ShieldCheck } from "lucide-react";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 
-const inter = Inter({ subsets: ["latin"] });
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { PageHeader, SectionHeading } from "@/components/page-header";
 
 export async function getStaticProps() {
     const res = await client.queries.about({ relativePath: "about.json" });
@@ -19,47 +21,33 @@ export async function getStaticProps() {
     };
 }
 
-// Renders text with blank-line-separated paragraphs into <br/><br/> breaks.
-function MultilineText({ value }) {
-    const parts = (value || "").split(/\n\n+/);
-    return parts.map((part, i) => (
-        <span key={i}>
-            {part}
-            {i < parts.length - 1 && <><br /><br /></>}
-        </span>
-    ));
-}
-
-// Renders a list of lines separated by <br/><br/>.
-function Lines({ items }) {
-    return (items || []).map((line, i, arr) => (
-        <span key={i}>
-            {line}
-            {i < arr.length - 1 && <><br /><br /></>}
-        </span>
-    ));
-}
+const paragraphs = (value) => (value || "").split(/\n\n+/).filter(Boolean);
 
 // Splits a string into text and links: email addresses become mailto links and
 // "Client Hub" links to the Client Hub page, so copy edited in Tina stays linked.
+const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const LINK_PATTERN = /([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|Client Hub)/gi;
+const linkClass = "font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary";
 
 function LinkedText({ value }) {
     return (value || "").split(LINK_PATTERN).map((part, i) => {
         if (i % 2 === 0) return part;
         if (part.includes("@")) {
-            return <a key={i} href={`mailto:${part}`} className={styles.inlineLink}>{part}</a>;
+            return <a key={i} href={`mailto:${part}`} className={linkClass}>{part}</a>;
         }
-        return <Link key={i} href="/client-hub" className={styles.inlineLink}>{part}</Link>;
+        return <Link key={i} href="/client-hub" className={linkClass}>{part}</Link>;
     });
 }
 
 // Blank-line-separated paragraphs, with emails and "Client Hub" linked.
 function LinkedParagraphs({ value }) {
-    return (value || "").split(/\n\n+/).map((part, i) => (
+    return paragraphs(value).map((part, i) => (
         <p key={i}><LinkedText value={part} /></p>
     ));
 }
+
+// Degrees get a cap, everything else (certifications, exams) an award.
+const credentialIcon = (line) => (/^(MS|MBA|BS|BA|PhD|MA)\b/.test(line) ? GraduationCap : Award);
 
 export default function About(props) {
     const { data } = useTina({
@@ -68,6 +56,7 @@ export default function About(props) {
         data: props.data,
     });
     const about = data.about;
+    const contactEmail = (about.contactBody || "").match(EMAIL_PATTERN)?.[0];
 
     return (
         <>
@@ -93,56 +82,117 @@ export default function About(props) {
                     `}
                 </script>
             </Head>
-            <main className={styles.about}>
-                <div className={styles.content}>
-                    <h1 className={styles.header} data-tina-field={tinaField(about, "pageHeader")}>{about.pageHeader}</h1>
-                    {about.members?.map((member, index) => (
-                        <div className={styles.row} key={index}>
-                            <div className={styles.left}>
+            <PageHeader
+                eyebrow="About"
+                title={about.pageHeader}
+                titleProps={{ "data-tina-field": tinaField(about, "pageHeader") }}
+            />
+
+            {about.members?.map((member, index) => (
+                <section key={index} className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-20">
+                    <aside className="lg:sticky lg:top-28 lg:self-start">
+                        <figure>
+                            <div className="relative">
+                                <div className="absolute -inset-3 -z-10 rounded-2xl border border-brass/30" aria-hidden />
                                 <Image
                                     src={member.image}
-                                    width={200}
-                                    height={200}
-                                    style={{ width: '100%', height: 'auto' }}
-                                    className={styles.profilePic}
+                                    width={800}
+                                    height={800}
+                                    className="h-auto w-full rounded-xl border bg-muted object-cover shadow-lg shadow-forest/10"
                                     alt={member.imageAlt}
                                     data-tina-field={tinaField(member, "image")}
                                 />
-                                {member.photoCredit ? (
-                                    <div className={styles.photoCredit} data-tina-field={tinaField(member, "photoCredit")}>{member.photoCredit}</div>
-                                ) : null}
-                                <div className={styles.education} data-tina-field={tinaField(member, "education")}>
-                                    <Lines items={member.education} />
-                                </div>
                             </div>
-                            <div className={styles.right}>
-                                <h1 className={styles.midheader} data-tina-field={tinaField(member, "sectionTitle")}>{member.sectionTitle} </h1>
-                                <div className={styles.subheader}>
-                                    <b data-tina-field={tinaField(member, "name")}>{member.name}</b> | <i data-tina-field={tinaField(member, "role")}>{member.role}</i>
-                                </div>
-                                <div className={styles.body} data-tina-field={tinaField(member, "bio")}>
-                                    <MultilineText value={member.bio} />
-                                </div>
-                            </div>
+                            {member.photoCredit ? (
+                                <figcaption className="mt-4 text-xs text-muted-foreground" data-tina-field={tinaField(member, "photoCredit")}>
+                                    {member.photoCredit}
+                                </figcaption>
+                            ) : null}
+                        </figure>
+                        {member.education?.length > 0 && (
+                            <Card className="mt-8 p-6">
+                                <p className="eyebrow text-primary">Education &amp; Credentials</p>
+                                <ul className="mt-5 space-y-4" data-tina-field={tinaField(member, "education")}>
+                                    {member.education.map((line, i) => {
+                                        const Icon = credentialIcon(line);
+                                        return (
+                                            <li key={i} className="flex gap-3 text-[0.95rem] leading-snug">
+                                                <Icon className="mt-0.5 size-4 shrink-0 text-brass" strokeWidth={1.75} />
+                                                <span>{line}</span>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </Card>
+                        )}
+                    </aside>
+
+                    <article>
+                        <h2
+                            className="font-serif text-3xl leading-tight tracking-tight text-balance md:text-[2.6rem]"
+                            data-tina-field={tinaField(member, "sectionTitle")}
+                        >
+                            {member.sectionTitle}
+                        </h2>
+                        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
+                            <span className="font-semibold" data-tina-field={tinaField(member, "name")}>{member.name}</span>
+                            <span className="size-1.5 rotate-45 bg-brass" aria-hidden />
+                            <span className="text-primary" data-tina-field={tinaField(member, "role")}>{member.role}</span>
                         </div>
-                    ))}
-                    <section id="start-a-conversation" className={`${styles.row} ${styles.contactSection}`}>
-                        <div className={styles.left} />
-                        <div className={styles.right}>
-                            <h2 className={styles.midheader} data-tina-field={tinaField(about, "contactHeader")}>{about.contactHeader}</h2>
-                            <div className={`${styles.body} ${styles.contactBody}`} data-tina-field={tinaField(about, "contactBody")}>
-                                <LinkedParagraphs value={about.contactBody} />
-                            </div>
-                            <div className={styles.discretion}>
-                                <h3 className={styles.discretionHeader} data-tina-field={tinaField(about, "discretionHeader")}>{about.discretionHeader}</h3>
-                                <div className={styles.discretionBody} data-tina-field={tinaField(about, "discretionBody")}>
-                                    <LinkedParagraphs value={about.discretionBody} />
-                                </div>
-                            </div>
+                        <Separator className="my-8" />
+                        <div
+                            className="space-y-6 text-lg leading-[1.75] text-foreground/80 [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed [&>p:first-child]:text-foreground"
+                            data-tina-field={tinaField(member, "bio")}
+                        >
+                            {paragraphs(member.bio).map((p, i) => <p key={i}>{p}</p>)}
                         </div>
-                    </section>
+                    </article>
+                </section>
+            ))}
+
+            <section id="start-a-conversation" className="scroll-mt-24 border-t bg-card">
+                <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+                    <div>
+                        <SectionHeading
+                            eyebrow="Introductions"
+                            title={about.contactHeader}
+                            titleProps={{ "data-tina-field": tinaField(about, "contactHeader") }}
+                        />
+                        <div
+                            className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground"
+                            data-tina-field={tinaField(about, "contactBody")}
+                        >
+                            <LinkedParagraphs value={about.contactBody} />
+                        </div>
+                        {contactEmail && (
+                            <Button asChild size="lg" className="mt-9">
+                                <a href={`mailto:${contactEmail}`}>
+                                    <Mail />
+                                    {contactEmail}
+                                </a>
+                            </Button>
+                        )}
+                    </div>
+
+                    <Card className="self-start bg-background p-8">
+                        <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary">
+                            <ShieldCheck className="size-5" strokeWidth={1.6} />
+                        </span>
+                        <h3
+                            className="mt-6 font-serif text-2xl tracking-tight"
+                            data-tina-field={tinaField(about, "discretionHeader")}
+                        >
+                            {about.discretionHeader}
+                        </h3>
+                        <div
+                            className="mt-3 space-y-4 leading-relaxed text-muted-foreground"
+                            data-tina-field={tinaField(about, "discretionBody")}
+                        >
+                            <LinkedParagraphs value={about.discretionBody} />
+                        </div>
+                    </Card>
                 </div>
-            </main>
+            </section>
         </>
     );
 }

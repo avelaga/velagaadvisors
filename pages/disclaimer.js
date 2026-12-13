@@ -1,9 +1,5 @@
 import Head from "next/head";
-import Image from "next/image";
-import { Inter } from "next/font/google";
-import styles from "@/styles/Disclaimer.module.css";
-
-const inter = Inter({ subsets: ["latin"] });
+import { PageHeader } from "@/components/page-header";
 
 export default function Disclaimer() {
     return (
@@ -30,19 +26,17 @@ export default function Disclaimer() {
                     `}
                 </script>
             </Head>
-            <div className={styles.disclaimer} >
-                <div className={styles.header}>
-                    Disclaimer
+            <PageHeader eyebrow="Disclosures" title="Disclaimer" />
+            <section className="container-page py-16 md:py-24">
+                <div className="max-w-3xl space-y-6 text-lg leading-[1.75] text-foreground/80">
+                    <p>
+                        Velaga Advisors LLC is a Registered Investment Adviser offering investment management and financial planning services to clients and prospective clients in the state of Texas and in other jurisdictions where exempted. No advice may be rendered by Velaga Advisors LLC unless a client service agreement is in place.
+                    </p>
+                    <p>
+                        This website is solely for informational purposes and should not be considered a solicitation or offer for the purchase or sale of any security. The information in this material is not intended as investment, tax or legal advice. Please consult professionals in those areas to discuss your individual situation. Past performance is no guarantee of future returns. Investing involves risk and possible loss of principal capital.
+                    </p>
                 </div>
-                <div className={styles.body}>
-                    Velaga Advisors LLC is a Registered Investment Adviser offering investment management and financial planning services to clients and prospective clients in the state of Texas and in other jurisdictions where exempted. No advice may be rendered by Velaga Advisors LLC unless a client service agreement is in place.
-                    <br /> <br />
-
-                    This website is solely for informational purposes and should not be considered a solicitation or offer for the purchase or sale of any security. The information in this material is not intended as investment, tax or legal advice. Please consult professionals in those areas to discuss your individual situation. Past performance is no guarantee of future returns. Investing involves risk and possible loss of principal capital.
-                </div>
-            </div>
-
+            </section>
         </>
-
-    )
+    );
 }
