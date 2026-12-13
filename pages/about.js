@@ -8,7 +8,7 @@ import { useTina, tinaField } from "tinacms/dist/react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { PageHeader, SectionHeading } from "@/components/page-header";
+import { SectionHeading } from "@/components/page-header";
 
 export async function getStaticProps() {
     const res = await client.queries.about({ relativePath: "about.json" });
@@ -82,13 +82,16 @@ export default function About(props) {
                     `}
                 </script>
             </Head>
-            <PageHeader
-                title={about.pageHeader}
-                titleProps={{ "data-tina-field": tinaField(about, "pageHeader") }}
-            />
+            <div className="container-page pt-14 pb-16 md:pt-20 md:pb-24">
+            <h1
+                className="max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl"
+                data-tina-field={tinaField(about, "pageHeader")}
+            >
+                {about.pageHeader}
+            </h1>
 
             {about.members?.map((member, index) => (
-                <section key={index} className="container-page grid gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-20">
+                <section key={index} className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-20">
                     <aside className="lg:sticky lg:top-28 lg:self-start">
                         <figure>
                             <div className="relative">
@@ -148,6 +151,7 @@ export default function About(props) {
                     </article>
                 </section>
             ))}
+            </div>
 
             <section id="start-a-conversation" className="scroll-mt-24 border-t bg-card">
                 <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
