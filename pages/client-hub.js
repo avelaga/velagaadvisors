@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 
@@ -127,12 +127,8 @@ export default function ClientHub(props) {
                             </div>
 
                             {portal.buttonTitle && (
-                                <div className="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-center sm:justify-between md:px-10 md:pb-10">
-                                    <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                                        <Lock className="size-4 text-brass" />
-                                        Opens the secure platform in a new tab
-                                    </p>
-                                    <Button asChild size="lg" className="h-auto min-h-12 py-3 whitespace-normal text-center">
+                                <div className="px-5 pb-5 md:px-10 md:pb-10">
+                                    <Button asChild size="lg" className="h-auto min-h-12 w-full py-3 whitespace-normal text-center sm:w-auto">
                                         <a href={href} target="_blank" rel="noopener noreferrer" data-tina-field={tinaField(portal, "buttonTitle")}>
                                             {portal.buttonTitle}
                                             <ArrowUpRight />
