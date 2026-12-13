@@ -86,11 +86,11 @@ export default function ClientHub(props) {
                                         {portal.title}
                                     </h2>
                                 </div>
-                                <div className="flex h-16 w-44 shrink-0 items-center justify-center rounded-lg border bg-white p-2 shadow-sm">
+                                <div className="flex h-12 shrink-0 items-center">
                                     <img
                                         src={portal.image}
                                         alt={portal.alt}
-                                        className="max-h-full max-w-full rounded object-contain"
+                                        className="h-full w-auto max-w-44 rounded object-contain"
                                         data-tina-field={tinaField(portal, "image")}
                                     />
                                 </div>
