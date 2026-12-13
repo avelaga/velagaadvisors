@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -28,25 +27,26 @@ function FooterLink({ href, label, external }) {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
-      <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden />
-      <div className="container-page relative flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
-        <Image src="/logoWhite.webp" width={800} height={199} alt="Velaga Advisors" className="h-auto w-[160px]" />
-        <ul className="flex flex-wrap gap-x-8 gap-y-1 text-sm">
+    <footer className="border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
+      <div className="container-page flex flex-col gap-3 py-7 text-sm md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-1">
+          <span className="text-forest-foreground/85">© {new Date().getFullYear()} Velaga Advisors LLC</span>
+          <a
+            href="https://abhi.work"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-forest-foreground/50 transition-colors hover:text-forest-foreground"
+          >
+            Designed and developed by Abhi Velaga
+          </a>
+        </div>
+        <ul className="-mx-2 flex flex-wrap">
           {LEGAL_LINKS.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="px-2">
               <FooterLink {...link} />
             </li>
           ))}
         </ul>
-      </div>
-      <div className="relative border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs text-forest-foreground/55 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Velaga Advisors LLC. All rights reserved.</span>
-          <a href="https://abhi.work" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-forest-foreground">
-            Designed and developed by Abhi Velaga
-          </a>
-        </div>
       </div>
     </footer>
   );
