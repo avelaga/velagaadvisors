@@ -2,7 +2,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
+  { href: "/client-hub", label: "Client Hub" },
 ];
 
 function isActive(pathname, href) {
@@ -38,7 +39,7 @@ export default function Navbar() {
         </Link>
 
         {/* desktop */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="-mr-4 hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV_LINKS.map(({ href, label }) => {
             const active = isActive(pathname, href);
             return (
@@ -56,12 +57,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Button asChild size="sm" className="ml-4">
-            <Link href="/client-hub">
-              Client Hub
-              <ArrowUpRight />
-            </Link>
-          </Button>
         </nav>
 
         {/* mobile */}
@@ -75,7 +70,7 @@ export default function Navbar() {
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <Image src="/logo.webp" width={800} height={191} alt="Velaga Advisors" className="h-auto w-[132px]" />
             <nav className="mt-10 flex flex-col" aria-label="Mobile">
-              {[...NAV_LINKS, { href: "/client-hub", label: "Client Hub" }].map(({ href, label }) => {
+              {NAV_LINKS.map(({ href, label }) => {
                 const active = isActive(pathname, href);
                 return (
                   <Link

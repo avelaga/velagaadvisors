@@ -95,7 +95,6 @@ export default function About(props) {
                     <aside className="lg:self-start">
                         <figure>
                             <div className="relative">
-                                <div className="absolute -inset-3 -z-10 hidden rounded-2xl border border-brass/30 sm:block" aria-hidden />
                                 <Image
                                     src={member.image}
                                     width={800}
