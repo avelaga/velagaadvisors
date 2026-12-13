@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Building2, Handshake, Landmark, Receipt, ShieldCheck, Sprout, Users } from "lucide-react";
@@ -79,14 +80,22 @@ export default function Home(props) {
               {home.header}
             </h1>
             <p
-              className="mt-6 flex flex-col gap-1 text-lg font-medium text-primary sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 md:text-xl"
+              className="mt-6 text-lg font-medium text-primary md:text-xl"
               data-tina-field={tinaField(home, "subheader")}
             >
               {subheaderParts.map((part, i) => (
-                <span key={part} className="flex items-center gap-3">
-                  {i > 0 && <span className="hidden size-1.5 rotate-45 bg-brass sm:inline-block" aria-hidden />}
-                  {part}
-                </span>
+                <Fragment key={part}>
+                  {i > 0 && " "}
+                  <span className="whitespace-nowrap">
+                    {part}
+                    {i < subheaderParts.length - 1 && (
+                      <>
+                        {" "}
+                        <span className="font-serif font-normal text-brass">&amp;</span>
+                      </>
+                    )}
+                  </span>
+                </Fragment>
               ))}
             </p>
             <p
