@@ -1,9 +1,10 @@
-// Three overlapping disciplines that make up one practice. Drawn inline so it
+// Three overlapping disciplines that make up one practice. Each label is
+// centred on the part of its circle the other two do not cover. Drawn inline so it
 // uses the site's fonts and colours instead of a raster graphic.
 const CIRCLES = [
-  { cx: 240, cy: 158, label: ["Portfolio", "Architecture"], lx: 240, ly: 98 },
-  { cx: 172, cy: 276, label: ["Tax-Optimized", "Strategies"], lx: 122, ly: 318 },
-  { cx: 308, cy: 276, label: ["Financial", "Planning"], lx: 358, ly: 318 },
+  { cx: 240, cy: 158, label: ["Portfolio", "Architecture"], lx: 240, ly: 102.5 },
+  { cx: 172, cy: 276, label: ["Tax-Optimized", "Strategies"], lx: 124, ly: 296.5 },
+  { cx: 308, cy: 276, label: ["Financial", "Planning"], lx: 356, ly: 296.5 },
 ];
 
 export function PracticeDiagram({ className }) {
@@ -31,10 +32,10 @@ export function PracticeDiagram({ className }) {
             y={c.ly}
             textAnchor="middle"
             fill="var(--foreground)"
-            style={{ fontFamily: "var(--font-serif)", fontSize: 19, letterSpacing: "-0.01em" }}
+            style={{ fontFamily: "var(--font-serif)", fontSize: 17, letterSpacing: "-0.01em" }}
           >
             {c.label.map((line, i) => (
-              <tspan key={line} x={c.lx} dy={i === 0 ? 0 : 24}>
+              <tspan key={line} x={c.lx} dy={i === 0 ? 0 : 21}>
                 {line}
               </tspan>
             ))}
