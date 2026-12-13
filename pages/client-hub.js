@@ -107,7 +107,7 @@ export default function ClientHub(props) {
                                         {portal.bullets.map((bullet, j) => (
                                             <li
                                                 key={j}
-                                                className="flex gap-4 border-t py-5"
+                                                className="flex gap-4 py-3"
                                                 data-tina-field={tinaField(bullet, "title")}
                                             >
                                                 <span className="mt-[0.55rem] size-1.5 shrink-0 rotate-45 bg-brass" aria-hidden />
