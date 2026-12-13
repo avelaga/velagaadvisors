@@ -106,7 +106,7 @@ export default function InsightPost({ post, doc }) {
         <meta property="og:site_name" content="Velaga Advisors" />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={absoluteUrl(post.og_image || "/logoPreview.webp")} />
+        <meta property="og:image" content={absoluteUrl(post.og_image || "/og-image.png")} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.webp" />
         {/* google tag */}

@@ -68,7 +68,7 @@ export default function About(props) {
                 <meta name="og:description" content="Velaga Advisors" />
                 <meta property="og:title" content="Velaga Advisors" />
                 <meta property="og:site_name" content="Velaga Advisors" />
-                <meta property="og:image" content="https://www.velagaadvisors.com/logoPreview.webp" />
+                <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="icon" href="/favicon.webp" />
                 {/* google tag */}

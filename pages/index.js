@@ -52,7 +52,7 @@ export default function Home(props) {
         <meta name="og:description" content="Velaga Advisors" />
         <meta property="og:title" content="Velaga Advisors" />
         <meta property="og:site_name" content="Velaga Advisors" />
-        <meta property="og:image" content="https://www.velagaadvisors.com/logoPreview.webp" />
+        <meta property="og:image" content="https://www.velagaadvisors.com/og-image.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.webp" />
         {/* google tag */}
@@ -168,9 +168,8 @@ export default function Home(props) {
           </div>
 
           <ul className="divide-y divide-white/15 border-y border-white/15 self-center">
-            {WHO_WE_SERVE.map((b, i) => (
-              <li key={b.textField} className="grid grid-cols-[3rem_1fr] gap-4 py-7">
-                <span className="pt-1 font-serif text-lg text-brass-light">{String(i + 1).padStart(2, "0")}</span>
+            {WHO_WE_SERVE.map((b) => (
+              <li key={b.textField} className="py-7">
                 <div>
                   <h3 className="font-serif text-2xl tracking-tight" data-tina-field={tinaField(home, b.labelField)}>
                     {home[b.labelField]}
