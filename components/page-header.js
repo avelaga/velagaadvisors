@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 
-// Top-of-page band shared by the inner pages: eyebrow, serif title, optional lede.
+// Page title block: eyebrow, serif title, optional lede. Sits straight on the
+// page like the About and Client Hub titles; the next section supplies the gap.
 export function PageHeader({ eyebrow, title, titleProps, children, className }) {
   return (
-    <section className={cn("bg-wash relative overflow-hidden border-b", className)}>
-      <div className="container-page py-6 md:py-20">
+    <section className={className}>
+      <div className="container-page pt-6 md:pt-20">
         {eyebrow && (
           <p className="eyebrow flex items-center gap-3 text-primary">
             <span className="h-px w-8 bg-brass" aria-hidden />
