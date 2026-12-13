@@ -66,7 +66,7 @@ export default function ClientHub(props) {
                 <h1 className="max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl">
                     Client Hub
                 </h1>
-                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground" data-tina-field={tinaField(page, "intro")}>
+                <p className="mt-6 text-lg leading-relaxed text-muted-foreground" data-tina-field={tinaField(page, "intro")}>
                     {page.intro}
                 </p>
 
