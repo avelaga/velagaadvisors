@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Fraunces } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import { useRouter } from "next/router";
 import Navbar from "./navbar";
 import Footer from "./footer";
@@ -24,9 +24,9 @@ const stereogothic = localFont({
 });
 
 // Editorial serif for headings.
-const fraunces = Fraunces({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
         :root {
           --font-sukhumvit: ${sukhumvitSet.style.fontFamily};
           --font-stereogothic: ${stereogothic.style.fontFamily};
-          --font-fraunces: ${fraunces.style.fontFamily};
+          --font-serif-face: ${sourceSerif.style.fontFamily};
         }
       `}</style>
       <div className="flex min-h-screen flex-col">

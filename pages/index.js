@@ -73,7 +73,7 @@ export default function Home(props) {
         <div className="container-page grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-28">
           <div>
             <h1
-              className="font-serif text-5xl leading-[1.02] font-light tracking-tight text-balance md:text-6xl lg:text-7xl"
+              className="font-serif text-5xl leading-[1.02] font-normal tracking-tight text-balance md:text-6xl lg:text-7xl"
               data-tina-field={tinaField(home, "header")}
             >
               {home.header}
