@@ -89,9 +89,6 @@ export default function Navbar() {
                 );
               })}
             </nav>
-            <p className="mt-auto text-sm text-muted-foreground">
-              Portfolio Architecture · Personal Stewardship
-            </p>
           </SheetContent>
         </Sheet>
       </div>
