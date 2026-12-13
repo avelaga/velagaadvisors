@@ -29,19 +29,17 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
-      <div className="container-page relative flex flex-col gap-3 py-7 text-sm md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <span className="text-forest-foreground/85">© {new Date().getFullYear()} Velaga Advisors LLC</span>
-          <a
-            href="https://abhi.work"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-forest-foreground/50 transition-colors hover:text-forest-foreground"
-          >
-            Designed and developed by Abhi Velaga
-          </a>
-        </div>
-        <ul className="-mx-2 flex flex-wrap">
+      <div className="container-page relative grid gap-2 py-7 text-sm lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:py-5">
+        <span className="text-forest-foreground/85">© {new Date().getFullYear()} Velaga Advisors LLC</span>
+        <a
+          href="https://abhi.work"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="order-last text-xs text-forest-foreground/50 transition-colors hover:text-forest-foreground lg:order-none"
+        >
+          Designed and developed by Abhi Velaga
+        </a>
+        <ul className="-mx-2 flex flex-wrap lg:justify-end">
           {LEGAL_LINKS.map((link) => (
             <li key={link.href} className="px-2">
               <FooterLink {...link} />
