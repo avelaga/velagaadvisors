@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Handshake, Landmark, Receipt, ShieldCheck } from "lucide-react";
+import { ArrowRight, Handshake, Landmark, Receipt, ShieldCheck } from "lucide-react";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 
@@ -97,13 +97,13 @@ export default function Home(props) {
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href="/about">
-                  Meet the Founder
+                <Link href="/insights">
+                  Read Our Insights
                   <ArrowRight />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                <Link href="/insights">Read Our Insights</Link>
+                <Link href="/about#start-a-conversation">Start a Conversation</Link>
               </Button>
             </div>
           </div>
@@ -163,19 +163,13 @@ export default function Home(props) {
               title={home.whoWeServeHeader}
               titleProps={{ "data-tina-field": tinaField(home, "whoWeServeHeader") }}
             >
-              <span data-tina-field={tinaField(home, "whoWeServeIntro")}>{home.whoWeServeIntro}</span>
-            </SectionHeading>
-            {home.whoWeServeFootnote && (
-              <div className="mt-10 rounded-xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-sm">
-                <p className="eyebrow text-brass-light">Engagement</p>
-                <p
-                  className="mt-3 leading-relaxed text-forest-foreground/85"
-                  data-tina-field={tinaField(home, "whoWeServeFootnote")}
-                >
-                  {home.whoWeServeFootnote}
-                </p>
+              <div className="space-y-5">
+                <p data-tina-field={tinaField(home, "whoWeServeIntro")}>{home.whoWeServeIntro}</p>
+                {home.whoWeServeFootnote && (
+                  <p data-tina-field={tinaField(home, "whoWeServeFootnote")}>{home.whoWeServeFootnote}</p>
+                )}
               </div>
-            )}
+            </SectionHeading>
           </div>
 
           <ul className="divide-y divide-white/15 border-y border-white/15 self-center">
@@ -199,37 +193,6 @@ export default function Home(props) {
         </div>
       </section>
 
-      {/* ---------- Next steps ---------- */}
-      <section className="container-page grid gap-5 py-20 md:grid-cols-2 md:py-24">
-        <Link
-          href="/about#start-a-conversation"
-          className="group flex flex-col rounded-xl border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg md:p-10"
-        >
-          <p className="eyebrow text-primary">Introductions</p>
-          <h2 className="mt-5 font-serif text-3xl tracking-tight">Start a Conversation</h2>
-          <p className="mt-3 max-w-md text-muted-foreground">
-            New relationships begin through personal introductions and professional referrals.
-          </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary">
-            How to reach us
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </span>
-        </Link>
-        <Link
-          href="/client-hub"
-          className="group flex flex-col rounded-xl border border-primary bg-primary p-8 text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-forest hover:shadow-lg md:p-10"
-        >
-          <p className="eyebrow text-brass-light">Existing Clients</p>
-          <h2 className="mt-5 font-serif text-3xl tracking-tight">Client Hub</h2>
-          <p className="mt-3 max-w-md text-primary-foreground/75">
-            Reporting, planning and custodial platforms, all in one place.
-          </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
-            Open the Client Hub
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-        </Link>
-      </section>
     </>
   );
 }
