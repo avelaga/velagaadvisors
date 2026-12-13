@@ -186,7 +186,7 @@ export default function Home(props) {
 
           {home.whoWeServeFootnote && (
             <p
-              className="mt-14 max-w-3xl text-sm leading-relaxed text-forest-foreground/60 md:mt-16"
+              className="mt-14 text-sm leading-relaxed text-pretty text-forest-foreground/60 md:mt-16"
               data-tina-field={tinaField(home, "whoWeServeFootnote")}
             >
               {home.whoWeServeFootnote}
