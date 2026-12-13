@@ -166,8 +166,7 @@ export default function Home(props) {
           <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-x-12">
             {WHO_WE_SERVE.map((b) => (
               <li key={b.textField}>
-                <span className="block h-px w-10 bg-brass-light/70" aria-hidden />
-                <h3 className="mt-6 font-serif text-xl leading-snug tracking-tight md:text-2xl" data-tina-field={tinaField(home, b.labelField)}>
+                <h3 className="font-serif text-xl leading-snug tracking-tight md:text-2xl" data-tina-field={tinaField(home, b.labelField)}>
                   {home[b.labelField]}
                 </h3>
                 <p
