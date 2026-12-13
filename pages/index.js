@@ -169,7 +169,7 @@ export default function Home(props) {
             </SectionHeading>
           </div>
 
-          <ul className="divide-y divide-white/15 self-start">
+          <ul className="divide-y divide-white/15 self-start lg:pt-[5px]">
             {WHO_WE_SERVE.map((b) => (
               <li key={b.textField} className="py-7 first:pt-0 last:pb-0">
                 <div>
