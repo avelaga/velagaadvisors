@@ -97,11 +97,9 @@ function PostCard({ post }) {
         {listExcerpt(post) && (
           <p className="mt-4 line-clamp-3 text-[0.95rem] leading-relaxed text-muted-foreground">{listExcerpt(post)}</p>
         )}
-        <div className="mt-auto pt-7">
-          <div className="flex items-center gap-2 border-t pt-5 text-sm font-medium text-primary">
-            Read article
-            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
-          </div>
+        <div className="mt-auto flex items-center gap-2 pt-6 text-sm font-medium text-primary">
+          Read article
+          <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
         </div>
       </div>
     </Link>
