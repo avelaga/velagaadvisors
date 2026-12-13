@@ -143,7 +143,7 @@ export default function About(props) {
                         </div>
                         <Separator className="my-8" />
                         <div
-                            className="space-y-6 text-lg leading-[1.75] text-foreground/80 [&>p:first-child]:text-xl [&>p:first-child]:leading-relaxed [&>p:first-child]:text-foreground"
+                            className="space-y-6 text-lg leading-[1.75] text-foreground/80"
                             data-tina-field={tinaField(member, "bio")}
                         >
                             {paragraphs(member.bio).map((p, i) => <p key={i}>{p}</p>)}
