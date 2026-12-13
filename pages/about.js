@@ -56,7 +56,8 @@ export default function About(props) {
         data: props.data,
     });
     const about = data.about;
-    const contactEmail = (about.contactBody || "").match(EMAIL_PATTERN)?.[0];
+    // The button uses an address written in the copy if there is one, else the intro inbox.
+    const contactEmail = (about.contactBody || "").match(EMAIL_PATTERN)?.[0] || "intro@velagaadvisors.com";
 
     return (
         <>
@@ -165,14 +166,12 @@ export default function About(props) {
                         >
                             <LinkedParagraphs value={about.contactBody} />
                         </div>
-                        {contactEmail && (
-                            <Button asChild size="lg" className="mt-9">
-                                <a href={`mailto:${contactEmail}`}>
-                                    <Mail />
-                                    {contactEmail}
-                                </a>
-                            </Button>
-                        )}
+                        <Button asChild size="lg" className="mt-9">
+                            <a href={`mailto:${contactEmail}`}>
+                                <Mail />
+                                {contactEmail}
+                            </a>
+                        </Button>
                     </div>
 
                     <Card className="self-start bg-background p-8">
