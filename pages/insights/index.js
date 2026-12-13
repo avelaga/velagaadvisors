@@ -12,7 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/page-header";
 
 export async function getStaticProps() {
-  const posts = await getAllPosts();
+  // Oldest first, so the series reads in the order it was written.
+  const posts = (await getAllPosts()).reverse();
   const res = await client.queries.insightsPage({ relativePath: "insights.json" });
   return {
     props: {
@@ -46,7 +47,7 @@ function ReadMore({ className }) {
   );
 }
 
-// The newest post (or newest match for a filter), given a wide card.
+// The first post (or first match for a filter), given a wide card.
 function FeaturedPost({ post }) {
   return (
     <Link
@@ -58,8 +59,7 @@ function FeaturedPost({ post }) {
       )}
       <div className={cn("flex flex-col p-6 sm:p-8 md:p-10", !post.og_image && "lg:col-span-2 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-12")}>
         <div>
-          <p className="eyebrow text-brass">Latest</p>
-          <h2 className="mt-5 font-serif text-2xl leading-tight tracking-tight text-balance transition-colors group-hover:text-primary sm:text-3xl md:text-4xl">
+          <h2 className="font-serif text-2xl leading-tight tracking-tight text-balance transition-colors group-hover:text-primary sm:text-3xl md:text-4xl">
             {post.title}
           </h2>
           {post.subtitle && <p className="mt-4 text-lg text-muted-foreground">{post.subtitle}</p>}
