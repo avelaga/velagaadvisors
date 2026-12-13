@@ -92,7 +92,7 @@ export default function About(props) {
 
             {about.members?.map((member, index) => (
                 <section key={index} className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-20">
-                    <aside className="lg:sticky lg:top-28 lg:self-start">
+                    <aside className="lg:self-start">
                         <figure>
                             <div className="relative">
                                 <div className="absolute -inset-3 -z-10 rounded-2xl border border-brass/30" aria-hidden />
