@@ -56,10 +56,10 @@ function FeaturedPost({ post }) {
       {post.og_image && (
         <img src={post.og_image} alt="" className="aspect-[16/9] w-full object-cover lg:order-2 lg:aspect-auto lg:h-full" />
       )}
-      <div className={cn("flex flex-col p-8 md:p-10", !post.og_image && "lg:col-span-2 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-12")}>
+      <div className={cn("flex flex-col p-6 sm:p-8 md:p-10", !post.og_image && "lg:col-span-2 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-12")}>
         <div>
           <p className="eyebrow text-brass">Latest</p>
-          <h2 className="mt-5 font-serif text-3xl leading-tight tracking-tight text-balance transition-colors group-hover:text-primary md:text-4xl">
+          <h2 className="mt-5 font-serif text-2xl leading-tight tracking-tight text-balance transition-colors group-hover:text-primary sm:text-3xl md:text-4xl">
             {post.title}
           </h2>
           {post.subtitle && <p className="mt-4 text-lg text-muted-foreground">{post.subtitle}</p>}
@@ -133,7 +133,7 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
 
   const chip = (active) =>
     cn(
-      "rounded-full border px-4 py-1.5 text-sm transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 outline-none",
+      "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40 outline-none",
       active
         ? "border-primary bg-primary text-primary-foreground"
         : "bg-card text-foreground/80 hover:border-primary/40 hover:text-primary"
@@ -178,7 +178,11 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
 
       <section className="container-page py-12 md:py-16">
         {allTags.length > 0 && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+          <div
+            className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-label="Filter by topic"
+          >
             <button type="button" onClick={() => setActiveTag(null)} aria-pressed={!activeTag} className={chip(!activeTag)}>
               All topics
             </button>

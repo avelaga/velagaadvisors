@@ -95,7 +95,7 @@ export default function About(props) {
                     <aside className="lg:self-start">
                         <figure>
                             <div className="relative">
-                                <div className="absolute -inset-3 -z-10 rounded-2xl border border-brass/30" aria-hidden />
+                                <div className="absolute -inset-3 -z-10 hidden rounded-2xl border border-brass/30 sm:block" aria-hidden />
                                 <Image
                                     src={member.image}
                                     width={800}
@@ -136,9 +136,9 @@ export default function About(props) {
                         >
                             {member.sectionTitle}
                         </h2>
-                        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
+                        <div className="mt-5 flex flex-col gap-1 text-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
                             <span className="font-semibold" data-tina-field={tinaField(member, "name")}>{member.name}</span>
-                            <span className="size-1.5 rotate-45 bg-brass" aria-hidden />
+                            <span className="hidden size-1.5 rotate-45 bg-brass sm:inline-block" aria-hidden />
                             <span className="text-primary" data-tina-field={tinaField(member, "role")}>{member.role}</span>
                         </div>
                         <Separator className="my-8" />

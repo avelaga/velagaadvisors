@@ -79,12 +79,12 @@ export default function Home(props) {
               {home.header}
             </h1>
             <p
-              className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-medium text-primary md:text-xl"
+              className="mt-6 flex flex-col gap-1 text-lg font-medium text-primary sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 md:text-xl"
               data-tina-field={tinaField(home, "subheader")}
             >
               {subheaderParts.map((part, i) => (
                 <span key={part} className="flex items-center gap-3">
-                  {i > 0 && <span className="size-1.5 rotate-45 bg-brass" aria-hidden />}
+                  {i > 0 && <span className="hidden size-1.5 rotate-45 bg-brass sm:inline-block" aria-hidden />}
                   {part}
                 </span>
               ))}
@@ -95,19 +95,19 @@ export default function Home(props) {
             >
               {home.bodyText}
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild size="lg">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href="/about">
                   Meet the Founder
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                 <Link href="/insights">Read Our Insights</Link>
               </Button>
             </div>
           </div>
-          <PracticeDiagram className="mx-auto w-full max-w-md lg:max-w-none lg:self-center" />
+          <PracticeDiagram className="mx-auto w-full max-w-xs sm:max-w-md lg:max-w-none lg:self-center" />
         </div>
       </section>
 

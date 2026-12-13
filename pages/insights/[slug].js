@@ -133,8 +133,8 @@ export default function InsightPost({ post, doc }) {
                 <p className="mt-5 text-xl leading-relaxed text-muted-foreground md:text-2xl">{post.subtitle}</p>
               )}
               {postMeta(post) && (
-                <p className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                  <span className="size-1.5 rotate-45 bg-brass" aria-hidden />
+                <p className="mt-8 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                  <span className="mt-[0.6rem] size-1.5 shrink-0 rotate-45 bg-brass" aria-hidden />
                   {postMeta(post)}
                 </p>
               )}
