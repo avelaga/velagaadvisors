@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { formatDate, getAllPosts, listMeta, listExcerpt } from "@/data/insights";
+import { getAllPosts, listMeta, listExcerpt } from "@/data/insights";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
@@ -98,12 +98,9 @@ function PostCard({ post }) {
           <p className="mt-4 line-clamp-3 text-[0.95rem] leading-relaxed text-muted-foreground">{listExcerpt(post)}</p>
         )}
         <div className="mt-auto pt-7">
-          <div className="flex items-center justify-between gap-4 border-t pt-5">
-            <span className="text-sm text-muted-foreground">
-              {post.author && <span className="block">{post.author}</span>}
-              {post.created_at && <span className="mt-1 block">{formatDate(post.created_at)}</span>}
-            </span>
-            <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+          <div className="flex items-center gap-2 border-t pt-5 text-sm font-medium text-primary">
+            Read article
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
           </div>
         </div>
       </div>
