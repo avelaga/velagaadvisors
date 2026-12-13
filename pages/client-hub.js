@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Check, Lock } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { client } from "@/tina/__generated__/client";
 import { useTina, tinaField } from "tinacms/dist/react";
 
@@ -65,19 +65,6 @@ export default function ClientHub(props) {
             </Head>
             <PageHeader title="Client Hub">
                 <p data-tina-field={tinaField(page, "intro")}>{page.intro}</p>
-                {page.portals?.length > 0 && (
-                    <nav className="mt-8 flex flex-wrap gap-2" aria-label="Platforms">
-                        {page.portals.map((portal, i) => (
-                            <a
-                                key={i}
-                                href={`#platform-${i + 1}`}
-                                className="rounded-full border bg-card px-4 py-1.5 text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                            >
-                                {portal.title}
-                            </a>
-                        ))}
-                    </nav>
-                )}
             </PageHeader>
 
             <div className="container-page space-y-8 py-16 md:space-y-10 md:py-24">
@@ -86,12 +73,11 @@ export default function ClientHub(props) {
                         ? (isMobile ? portal.buttonUrlMobile : portal.buttonUrlDesktop)
                         : portal.buttonUrl;
                     return (
-                        <Card key={i} id={`platform-${i + 1}`} className="scroll-mt-28 overflow-hidden">
+                        <Card key={i} className="overflow-hidden">
                             <div className="flex flex-col-reverse gap-6 border-b bg-background/60 p-6 sm:flex-row sm:items-center sm:justify-between md:p-10">
                                 <div>
-                                    <p className="eyebrow text-primary">Platform {String(i + 1).padStart(2, "0")}</p>
                                     <h2
-                                        className="mt-4 font-serif text-3xl tracking-tight md:text-4xl"
+                                        className="font-serif text-3xl tracking-tight md:text-4xl"
                                         data-tina-field={tinaField(portal, "title")}
                                     >
                                         {portal.title}
@@ -114,16 +100,14 @@ export default function ClientHub(props) {
                                     data-tina-field={tinaField(portal, "body1")}
                                 />
                                 {portal.bullets?.length > 0 && (
-                                    <ul className="grid gap-4 sm:grid-cols-2">
+                                    <ul className="grid gap-x-10 sm:grid-cols-2">
                                         {portal.bullets.map((bullet, j) => (
                                             <li
                                                 key={j}
-                                                className="flex gap-4 rounded-lg border bg-background p-5"
+                                                className="flex gap-4 border-t py-5"
                                                 data-tina-field={tinaField(bullet, "title")}
                                             >
-                                                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
-                                                    <Check className="size-3.5" strokeWidth={2.5} />
-                                                </span>
+                                                <span className="mt-[0.55rem] size-1.5 shrink-0 rotate-45 bg-brass" aria-hidden />
                                                 <div>
                                                     <h3 className="font-semibold">{(bullet.title || "").replace(/:\s*$/, "")}</h3>
                                                     <p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">{bullet.body}</p>
