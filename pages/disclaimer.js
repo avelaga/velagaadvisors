@@ -1,5 +1,4 @@
 import Head from "next/head";
-import { PageHeader } from "@/components/page-header";
 
 export default function Disclaimer() {
     return (
@@ -26,9 +25,11 @@ export default function Disclaimer() {
                     `}
                 </script>
             </Head>
-            <PageHeader title="Disclaimer" />
-            <section className="container-page py-16 md:py-24">
-                <div className="max-w-3xl space-y-6 text-lg leading-[1.75] text-foreground/80">
+            <section className="container-page pt-14 pb-16 md:pt-20 md:pb-24">
+                <h1 className="max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl">
+                    Disclaimer
+                </h1>
+                <div className="mt-8 max-w-3xl space-y-6 text-lg leading-[1.75] text-foreground/80">
                     <p>
                         Velaga Advisors LLC is a Registered Investment Adviser offering investment management and financial planning services to clients and prospective clients in the state of Texas and in other jurisdictions where exempted. No advice may be rendered by Velaga Advisors LLC unless a client service agreement is in place.
                     </p>
