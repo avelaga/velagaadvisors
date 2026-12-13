@@ -48,6 +48,8 @@ function ReadMore({ className }) {
 }
 
 // The first post (or first match for a filter), given a wide card.
+// Large lead card for the first post. Unused for now: every post renders as a
+// PostCard, but it is kept so a featured slot can be brought back.
 function FeaturedPost({ post }) {
   return (
     <Link
@@ -126,7 +128,6 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
   const filteredPosts = activeTag
     ? posts.filter((post) => (post.tags || []).includes(activeTag))
     : posts;
-  const [featured, ...rest] = filteredPosts;
 
   const setTag = (tag) =>
     setActiveTag((current) => (current === tag ? null : tag));
@@ -205,16 +206,11 @@ export default function Insights({ posts, query, variables, data: tinaData }) {
           {activeTag && <> in <span className="text-foreground">{activeTag}</span></>}
         </p>
 
-        {featured ? (
-          <div className="mt-5 space-y-5">
-            <FeaturedPost post={featured} />
-            {rest.length > 0 && (
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {rest.map((post) => (
-                  <PostCard key={post.id} post={post} />
-                ))}
-              </div>
-            )}
+        {filteredPosts.length > 0 ? (
+          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredPosts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
           </div>
         ) : (
           <div className="mt-5 rounded-xl border border-dashed bg-card px-6 py-16 text-center">
