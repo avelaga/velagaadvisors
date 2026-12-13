@@ -124,23 +124,9 @@ export default function InsightPost({ post, doc }) {
 
       <div className="bg-card">
         <header className="bg-wash border-b">
-          <div className="container-page py-12 md:py-16">
-            <Link
-              href="/insights"
-              className="eyebrow inline-flex items-center gap-2 text-primary transition-colors hover:text-forest"
-            >
-              <ArrowLeft className="size-3.5" />
-              All insights
-            </Link>
+          <div className="container-page py-14 md:py-20">
             <div className="max-w-4xl">
-              {post.tags?.length > 0 && (
-                <div className="mt-8 flex flex-wrap gap-1.5">
-                  {post.tags.map((tag) => (
-                    <Badge key={tag}>{tag}</Badge>
-                  ))}
-                </div>
-              )}
-              <h1 className="mt-6 font-serif text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl lg:text-[3.5rem]">
+              <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl lg:text-[3.5rem]">
                 {post.title}
               </h1>
               {post.subtitle && (
@@ -151,6 +137,13 @@ export default function InsightPost({ post, doc }) {
                   <span className="size-1.5 rotate-45 bg-brass" aria-hidden />
                   {postMeta(post)}
                 </p>
+              )}
+              {post.tags?.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag}>{tag}</Badge>
+                  ))}
+                </div>
               )}
             </div>
           </div>
