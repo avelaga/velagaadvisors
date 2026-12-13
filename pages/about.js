@@ -83,7 +83,7 @@ export default function About(props) {
                     `}
                 </script>
             </Head>
-            <div className="container-page pt-14 pb-16 md:pt-20 md:pb-24">
+            <div className="container-page pt-6 pb-16 md:pt-20 md:pb-24">
             <h1
                 className="max-w-4xl font-serif text-4xl leading-[1.05] font-normal tracking-tight text-balance md:text-5xl lg:text-6xl"
                 data-tina-field={tinaField(about, "pageHeader")}

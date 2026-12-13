@@ -71,7 +71,7 @@ export default function Home(props) {
 
       {/* ---------- Hero ---------- */}
       <section className="bg-wash relative overflow-hidden">
-        <div className="container-page grid items-start gap-14 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:pb-28">
+        <div className="container-page grid items-start gap-14 pt-6 pb-16 md:pt-20 md:pb-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:pb-28">
           <div>
             <h1
               className="font-serif text-5xl leading-[1.02] font-normal tracking-tight text-balance md:text-6xl lg:text-7xl"

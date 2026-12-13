@@ -124,7 +124,7 @@ export default function InsightPost({ post, doc }) {
 
       <div className="bg-card">
         <header className="bg-wash border-b">
-          <div className="container-page py-14 md:py-20">
+          <div className="container-page py-6 md:py-20">
             <div className="max-w-4xl">
               <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl lg:text-[3.5rem]">
                 {post.title}

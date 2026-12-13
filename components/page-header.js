@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function PageHeader({ eyebrow, title, titleProps, children, className }) {
   return (
     <section className={cn("bg-wash relative overflow-hidden border-b", className)}>
-      <div className="container-page py-14 md:py-20">
+      <div className="container-page py-6 md:py-20">
         {eyebrow && (
           <p className="eyebrow flex items-center gap-3 text-primary">
             <span className="h-px w-8 bg-brass" aria-hidden />
