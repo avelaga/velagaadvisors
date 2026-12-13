@@ -77,7 +77,7 @@ export default function ClientHub(props) {
                         : portal.buttonUrl;
                     return (
                         <Card key={i} className="overflow-hidden">
-                            <div className="flex flex-col-reverse gap-6 border-b bg-background/60 p-5 sm:flex-row sm:items-center sm:justify-between md:p-10">
+                            <div className="flex flex-col-reverse gap-6 px-5 pt-5 sm:flex-row sm:items-center sm:justify-between md:px-10 md:pt-10">
                                 <div>
                                     <h2
                                         className="font-serif text-3xl tracking-tight md:text-4xl"
@@ -96,7 +96,7 @@ export default function ClientHub(props) {
                                 </div>
                             </div>
 
-                            <div className="space-y-8 p-5 md:p-10">
+                            <div className="space-y-8 px-5 pt-6 pb-8 md:px-10 md:pt-8 md:pb-10">
                                 <p
                                     className={`max-w-4xl text-lg leading-relaxed text-muted-foreground ${richText}`}
                                     dangerouslySetInnerHTML={{ __html: portal.body1 }}
@@ -127,7 +127,7 @@ export default function ClientHub(props) {
                             </div>
 
                             {portal.buttonTitle && (
-                                <div className="flex flex-col gap-4 border-t bg-background/60 p-5 sm:flex-row sm:items-center sm:justify-between md:px-10">
+                                <div className="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-center sm:justify-between md:px-10 md:pb-10">
                                     <p className="flex items-center gap-2 text-sm text-muted-foreground">
                                         <Lock className="size-4 text-brass" />
                                         Opens the secure platform in a new tab
