@@ -2,14 +2,14 @@
 // uses the site's fonts and colours instead of a raster graphic.
 const CIRCLES = [
   { cx: 240, cy: 158, label: ["Portfolio", "Architecture"], lx: 240, ly: 98 },
-  { cx: 172, cy: 276, label: ["Tax-Optimized", "Strategies"], lx: 138, ly: 318 },
-  { cx: 308, cy: 276, label: ["Financial", "Planning"], lx: 342, ly: 318 },
+  { cx: 172, cy: 276, label: ["Tax-Optimized", "Strategies"], lx: 122, ly: 318 },
+  { cx: 308, cy: 276, label: ["Financial", "Planning"], lx: 358, ly: 318 },
 ];
 
 export function PracticeDiagram({ className }) {
   return (
     <figure className={className}>
-      <svg viewBox="0 0 480 470" role="img" aria-labelledby="practice-title" className="h-auto w-full">
+      <svg viewBox="40 26 400 382" role="img" aria-labelledby="practice-title" className="h-auto w-full">
         <title id="practice-title">
           Portfolio architecture, tax-optimized strategies and financial planning as one integrated practice
         </title>
@@ -19,14 +19,6 @@ export function PracticeDiagram({ className }) {
             <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.04" />
           </radialGradient>
         </defs>
-
-        {/* outer orbit */}
-        <circle cx="240" cy="236" r="222" fill="none" stroke="var(--border)" strokeWidth="1" />
-        <circle cx="240" cy="236" r="206" fill="none" stroke="var(--brass)" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="2 7" />
-        {/* markers at 0°, 120° and 240° on the orbit (rounded so server and client agree) */}
-        {[[240, 14], [432.26, 347], [47.74, 347]].map(([cx, cy]) => (
-          <circle key={cx} cx={cx} cy={cy} r="3.5" fill="var(--brass)" />
-        ))}
 
         {CIRCLES.map((c) => (
           <circle key={c.lx} cx={c.cx} cy={c.cy} r="122" fill="url(#pd-fill)" stroke="var(--primary)" strokeOpacity="0.55" strokeWidth="1.25" />
