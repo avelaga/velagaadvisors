@@ -167,9 +167,9 @@ export default function Home(props) {
             </SectionHeading>
           </div>
 
-          <ul className="divide-y divide-white/15 border-y border-white/15 self-center">
+          <ul className="divide-y divide-white/15 self-start">
             {WHO_WE_SERVE.map((b) => (
-              <li key={b.textField} className="py-7">
+              <li key={b.textField} className="py-7 first:pt-0 last:pb-0">
                 <div>
                   <h3 className="font-serif text-2xl tracking-tight" data-tina-field={tinaField(home, b.labelField)}>
                     {home[b.labelField]}

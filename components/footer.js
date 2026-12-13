@@ -27,8 +27,9 @@ function FooterLink({ href, label, external }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
-      <div className="container-page flex flex-col gap-3 py-7 text-sm md:flex-row md:items-center md:justify-between">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[color-mix(in_oklab,var(--forest)_78%,black)] text-forest-foreground">
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
+      <div className="container-page relative flex flex-col gap-3 py-7 text-sm md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
           <span className="text-forest-foreground/85">© {new Date().getFullYear()} Velaga Advisors LLC</span>
           <a
