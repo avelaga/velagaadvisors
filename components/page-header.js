@@ -21,7 +21,7 @@ export function PageHeader({ eyebrow, title, titleProps, children, className }) 
         >
           {title}
         </h1>
-        {children && <div className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{children}</div>}
+        {children && <div className="mt-6 text-lg leading-relaxed text-muted-foreground">{children}</div>}
       </div>
     </section>
   );
